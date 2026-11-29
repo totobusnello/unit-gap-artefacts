@@ -136,9 +136,11 @@ hour of `kissat` and another of `drat-trim` per class on one core — rather tha
 We say so rather than let the count imply four hashes cover six classes. The same sweep killed five other candidates by an audited
 satisfying assignment, and the split is by **seed**, not by construction: two of the six seeds preserve
 forcedness in all three variants and three preserve it in none, including variants where the gap
-survives. *Until 2026-11-29 this paragraph ended with an open question that assumed the outcome is a
-function of the seed. It is not: over all sixteen `beside` constructions per seed, each of the
-six seeds yields both outcomes (*Forced Multiple Reconvergence at Unit Gap*, doi:10.5281/zenodo.24408787, §6.2.1).*
+survives. *Correction of 2026-11-29: this paragraph ended with an open question that treated the outcome as a
+function of the seed, and the split above holds only within the three variants of that sweep. Across all
+sixteen `beside` constructions per seed, each of the six seeds produces both a member of `F₅` and a
+function outside `F₅` (*Forced Multiple Reconvergence at Unit Gap*, v1.0, §6.2.1,
+doi:10.5281/zenodo.24408787).*
 
 **On rarity, the honest version:** the random census found one witness in 14,466 sampled truth tables,
 and that is a **yield, not a density** — the sampler is deliberately biased toward sparse, low-cost

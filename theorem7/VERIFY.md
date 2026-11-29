@@ -60,9 +60,10 @@ and the pinned **CNF SHA** of each instance. A CNF's hash is deterministic from 
   `n = 4` classes cited above and all four `n = 5` witnesses carry no-symmetry-breaking certificates — the
   two `n = 4` witnesses at `opt = 8` needed a larger budget to get there (76 s and 404 s) and got it. The
   full `n = 4` census is a different story: 36 of its 48 forced verdicts were decided *with* the ordering,
-  all in the `gap ≥ 2` region. *Until 2026-11-29 this sentence also said that they cannot be decided without
-  the ordering, which was an inference from 60 s caps and is false: 34 of the 36 were re-attacked without symmetry
-  breaking, and 32 closed UNSAT with `drat-trim VERIFIED` (*Forced Multiple Reconvergence at Unit Gap*, doi:10.5281/zenodo.24408787, §8.6).* So "nothing here rests on the lemma" is
+  all in the `gap ≥ 2` region. *Correction of 2026-11-29: this sentence also said that they cannot be decided
+  without the ordering, which was an inference from 60 s caps. Later runs decided all 36 without it; for 32
+  the proofs are `drat-trim` VERIFIED (four of them on recheck), and the other four are solver-only UNSAT
+  verdicts (*Forced Multiple Reconvergence at Unit Gap*, v1.0, §8.6, doi:10.5281/zenodo.24408787).* So "nothing here rests on the lemma" is
   true of what the headline needs and false of the whole census, and a reader who finds the stronger
   sentence anywhere should treat it as the error it is.
 
