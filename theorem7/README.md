@@ -22,6 +22,8 @@ corroborated by certificates at n = 4, 5 and 6) makes it non-empty at every n �
 the lift closure plus **seventy-four** non-lifts — so the family is strictly richer than its own closure
 and is not one small case propagated by a construction. All 85 are checked pairwise distinct by exhaustive
 canonicalisation over the full 7680-element NPN group, in pure Python with no solver involved.
+At n = 6 there are at least 177: the 167 classes of the lift closure of those 85, and ten non-lifts from a construction of
+Mohamad Al-Zawahreh (2026-11-30; see *Six variables* below).
 
 The closure holds eleven rather than six because both lift directions are counted: 6 + 6 with exactly
 one collision, which happens at the single NP-self-complementary class among the six — `OR-lift(z)` is
@@ -86,6 +88,21 @@ resting on the enumeration being complete; the bound and the minimality do not. 
 three that are, so the count of such classes at `n = 5` is now `s₅ ≥ 3`, not zero. Their two lifts
 collide, which is Theorem A.5 read backwards, and it is why the closure of the eighty-five seeds at
 `n = 6` is 167 classes and not 170.
+
+**Six variables: ten classes outside the closure (2026-11-30).** The 167 above are all lifts, so they
+are a floor for `F₆` and not a count. Mohamad Al-Zawahreh suggested a second construction: split one
+input of a seed, replacing `x_j` by `x_j ∧ x_new` or `x_j ∨ x_new`. One extra gate builds the split
+function from the seed, and fixing `x_new` to its neutral value gives the seed back while removing at
+least one gate, so the split raises `opt` by exactly one; the same restriction on formulas shows it
+never lowers the gap. Applied to the 85 classes of `F₅` it gives 739 six-variable classes, of which 58 lie outside the
+lift closure of `F₅` and have `opt = 8`. A solver-only triage left ten with `gap = 1`; each then got a full chain with every
+unsatisfiable leg checked by `drat-trim`: `opt` UNSAT at `k = 1..7` and an 8-gate circuit
+re-simulated, a formula UNSAT at `k = 8` and a 9-gate formula re-simulated, and the
+at-most-one-shared query UNSAT at `k = 8`. None of the ten has a canalizing literal, so none is a
+lift of any function, and an exact NPN canonicaliser finds them pairwise distinct. So **`F₆ ≥ 177`**. The rows are
+`verify/f6_nonlift_chain.csv`, the hashes of all ninety proofs `verify/f6_nonlift_proofs_sha256.csv`,
+and the solver logs `verify/f6_nonlift_logs/`. The proofs themselves (about 7 GB) are not shipped. The
+floor `167 · 2^{n−6}` for `n ≥ 7` stated in the paper is not changed here.
 
 The fifth and sixth arrived on 2026-08-14, from applying the construction behind three of the first four
 to **every** n = 4 seed instead of the one it was aimed at: eighteen constructions, each decided in two

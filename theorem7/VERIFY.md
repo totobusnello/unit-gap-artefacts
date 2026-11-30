@@ -100,6 +100,11 @@ One of the four non-lifts, **`0x09c50800`**, is the interesting one: every other
 directed sweep on one family, while this one fell out of a random census. Existence-by-construction and
 existence-by-accident are evidence of different kinds. See *A class nobody aimed at* below.
 
+- **Six variables (added 2026-11-30): `F₆ ≥ 177`.** The lift closure of the 85 classes gives 167 at
+  `n = 6`. Ten non-lift classes at `opt = 8`, found by applying Mohamad Al-Zawahreh's split-one-input
+  construction to `F₅`, each carry a full chain with every unsatisfiable leg `drat-trim` VERIFIED. See
+  *Six variables* below. The floor `167 · 2^{n−6}` for `n ≥ 7` does not change.
+
 This is a structural result in exact circuit synthesis — **not asymptotic, not a lower bound.**
 
 ## Setup (a few minutes)
@@ -330,6 +335,53 @@ than receiving a default — a `no-sb` assigned by convenience would be worse th
 replaced. `tools/wall_n5.py` then checks the column against the prose already in the `leg` field and
 reports a **conflict** if they disagree, because two sources for one fact with nobody comparing them is
 how the old convention survived unexamined.
+
+## Six variables (F₆ ≥ 177), added 2026-11-30
+
+Until this date the only count at `n = 6` was the lift closure of the 85 classes of `F₅`: 170 lifts,
+which collapse to 167 NPN classes. Ten classes outside that closure now add to it.
+
+**Where they come from.** Mohamad Al-Zawahreh suggested splitting one input of a seed: replace `x_j`
+by `x_j ∧ x_new` or by `x_j ∨ x_new`. One extra gate builds the result from the seed, and fixing
+`x_new` to its neutral value returns the seed while removing at least one gate, so `opt` rises by
+exactly one and the gap cannot fall. Applied to every input of every class of `F₅`, the split gives
+739 NPN classes on six essential variables. At `opt = 8 = n + 2`, the lowest level the split can
+reach from `F₅`, there are 60: two are lifts of `F₅` classes, and 58 lie outside the lift closure of `F₅` (sixteen of
+those 58 are lifts of functions that are not F-type). A solver-only triage (no proofs) found
+the at-most-one-shared query UNSAT at `k = 8` for all 58 and a 9-gate formula for ten of them; the
+other 48 have gap at least 2 by those same unproved runs, and are not counted. The ten were then put through the full chain with proofs.
+
+**The chain.** For each of the ten, `encoder/n5_forced_test.py <tt> 8 6` (the same script as at
+`n = 5`, with the arity passed explicitly) runs: `opt` UNSAT at `k = 1..7`, with an 8-gate circuit
+decoded and re-simulated; formula UNSAT at `k = 8`, with a 9-gate formula decoded and re-simulated;
+and the at-most-one-shared query UNSAT at `k = 8`, built with no gate-ordering symmetry break. All
+ninety unsatisfiable legs are `drat-trim` `s VERIFIED`. So each class has `opt = 8`, `tree = 9`, unit
+gap, and is forced-multi, with no lemma used.
+
+| file | what it holds |
+|---|---|
+| `verify/f6_nonlift_chain.csv` | one row per class: canonical form, the seed in `F₅` and the split that produced it, the three legs, and the SHA-256 of the forced-multi CNF and proof |
+| `verify/f6_nonlift_proofs_sha256.csv` | 90 rows, one per unsatisfiable leg: CNF and DRAT SHA-256, proof size, `drat-trim` result |
+| `verify/f6_nonlift_logs/<class>.txt` | the solver log of each chain |
+| `verify/npn_check_f6.py` | the solver-free part, below |
+
+```sh
+cd theorem7/verify
+python3 npn_check_f6.py        # about 10 s; last line RESULT=TEN_DISTINCT_NONLIFT
+# regenerate one chain and compare its hashes with f6_nonlift_proofs_sha256.csv:
+cd ../encoder && python3 n5_forced_test.py 0x000006660fff0333 8 6
+```
+
+`npn_check_f6.py` checks, with no solver, that the ten are pairwise distinct under an exact NPN
+canonicaliser over the whole group of order 92 160 (with a control and a violator run first), that each
+depends on all six variables, that none has a canalizing literal, and that each example truth table is
+the stated split of its seed. Every lift has a canalizing literal and that property is NPN-invariant,
+so none of the ten is in the closure, and `F₆ ≥ 167 + 10 = 177`. None of the ten is balanced
+(weights 11 to 35 of 64), so none is NP-self-complementary.
+
+**What this does not establish.** It is a floor, not a census of `n = 6`. The proofs total about 7 GB
+and are not shipped; they are pinned by hash and regenerate from the script. The floor
+`F_n ≥ 167 · 2^{n−6}` for `n ≥ 7` is the one stated in the paper; this record does not change it.
 
 ## A class nobody aimed at
 

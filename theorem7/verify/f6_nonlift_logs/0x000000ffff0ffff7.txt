@@ -1,0 +1,13 @@
+[0xffff0ffff7] n=6, opt hint=8
+  opt-LB k=1: UNSAT drat-trim=VERIFIED
+  opt-LB k=2: UNSAT drat-trim=VERIFIED
+  opt-LB k=3: UNSAT drat-trim=VERIFIED
+  opt-LB k=4: UNSAT drat-trim=VERIFIED
+  opt-LB k=5: UNSAT drat-trim=VERIFIED
+  opt-LB k=6: UNSAT drat-trim=VERIFIED
+  opt-LB k=7: UNSAT drat-trim=VERIFIED
+  opt-UB k=8: SAT verify_circuit=True
+  tree: formula UNSAT k=8 (drat-trim=VERIFIED) + formula SAT k=9 (True, verify_circuit=True, fanout>1 gates=0 (must be 0)) => tree=9, gap=1: True
+  forced-multi: at-most-1-shared UNSAT (drat-trim=VERIFIED) cnf_sha=c2f99e46e4006392 drat_sha=fcf2ae078e8e5e95
+
+  *** VERDICT [0xffff0ffff7]: FORCED MULTIPLE RECONVERGENCE at n=6 — Z-like. Claim 0034's phenomenon GENERALIZES (opt LB DRAT=True, tree gap=1=True, forced-multi DRAT=True). ***

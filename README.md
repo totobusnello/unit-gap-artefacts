@@ -21,8 +21,13 @@ have **every** size-optimal AIG carrying ≥ 2 reconvergent (fan-out ≥ 2) gate
 theorem makes the family infinite (for every `n ≥ 4`), and at `n = 5` there are **at least 85**
 classes — eleven in the lift closure plus **74 outside it**, so the family is strictly richer than its
 own closure, by a factor of more than seven.
-Counting that closure one arity further gives `F₆ ≥ 167` and `F_n ≥ 167 · 2^{n−6}` for `n ≥ 6`,
-without deciding a single optimum at `n = 6`. All reproducible from scratch with `kissat` + `drat-trim`. Start at
+Counting that closure one arity further gives 167 classes at `n = 6` and `F_n ≥ 167 · 2^{n−6}` for `n ≥ 6`,
+without deciding a single optimum at `n = 6`. Ten more classes at `n = 6`, outside that closure and each
+with a full DRAT chain, raise the count there to **`F₆ ≥ 177`** (2026-11-30). They come from a construction
+of Mohamad Al-Zawahreh that splits one input of a seed (`x_j := x_j ∧ x_new`, or `x_j ∨ x_new`), applied
+here to the 85 classes of `F₅`; `theorem7/VERIFY.md` has the chain and the check. The floor for `n ≥ 7`
+stays at `167 · 2^{n−6}`, as stated in the paper. *This paragraph said `F₆ ≥ 167` until 2026-11-30.*
+All reproducible from scratch with `kissat` + `drat-trim`. Start at
 [`theorem7/VERIFY.md`](theorem7/VERIFY.md), which states the count **by trust path** rather than as a
 single number — and as of 2026-08-12 that split collapsed in the useful direction: **`F₅ ≥ 85`**
 needs no symmetry-breaking argument at all, so there is no longer a smaller certified count
