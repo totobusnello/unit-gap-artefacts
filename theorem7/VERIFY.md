@@ -346,7 +346,8 @@ by `x_j ∧ x_new` or by `x_j ∨ x_new`. One extra gate builds the result from 
 `x_new` to its neutral value returns the seed while removing at least one gate, so `opt` rises by
 exactly one and the gap cannot fall. Applied to every input of every class of `F₅`, the split gives
 739 NPN classes on six essential variables. At `opt = 8 = n + 2`, the lowest level the split can
-reach from `F₅`, there are 60: two are lifts, and 58 are not. A solver-only triage (no proofs) found
+reach from `F₅`, there are 60: two are lifts of `F₅` classes, and 58 lie outside the lift closure of `F₅` (sixteen of
+those 58 are lifts of functions that are not F-type). A solver-only triage (no proofs) found
 the at-most-one-shared query UNSAT at `k = 8` for all 58 and a 9-gate formula for ten of them; the
 other 48 have gap at least 2 by those same unproved runs, and are not counted. The ten were then put through the full chain with proofs.
 
@@ -380,8 +381,7 @@ so none of the ten is in the closure, and `F₆ ≥ 167 + 10 = 177`. None of the
 
 **What this does not establish.** It is a floor, not a census of `n = 6`. The proofs total about 7 GB
 and are not shipped; they are pinned by hash and regenerate from the script. The floor
-`F_n ≥ 167 · 2^{n−6}` for `n ≥ 7` is unchanged: replacing 167 by 177 would need the closure at `n = 7`
-recounted with the ten, and that count has not been run.
+`F_n ≥ 167 · 2^{n−6}` for `n ≥ 7` is the one stated in the paper; this record does not change it.
 
 ## A class nobody aimed at
 

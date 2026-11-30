@@ -94,16 +94,15 @@ are a floor for `F₆` and not a count. Mohamad Al-Zawahreh suggested a second c
 input of a seed, replacing `x_j` by `x_j ∧ x_new` or `x_j ∨ x_new`. One extra gate builds the split
 function from the seed, and fixing `x_new` to its neutral value gives the seed back while removing at
 least one gate, so the split raises `opt` by exactly one; the same restriction on formulas shows it
-never lowers the gap. Applied to the 85 classes of `F₅` it gives 739 six-variable classes, of which 58 are non-lifts
-at `opt = 8`. A solver-only triage left ten with `gap = 1`; each then got a full chain with every
+never lowers the gap. Applied to the 85 classes of `F₅` it gives 739 six-variable classes, of which 58 lie outside the
+lift closure of `F₅` and have `opt = 8`. A solver-only triage left ten with `gap = 1`; each then got a full chain with every
 unsatisfiable leg checked by `drat-trim`: `opt` UNSAT at `k = 1..7` and an 8-gate circuit
 re-simulated, a formula UNSAT at `k = 8` and a 9-gate formula re-simulated, and the
 at-most-one-shared query UNSAT at `k = 8`. None of the ten has a canalizing literal, so none is a
-lift, and an exact NPN canonicaliser finds them pairwise distinct. So **`F₆ ≥ 177`**. The rows are
+lift of any function, and an exact NPN canonicaliser finds them pairwise distinct. So **`F₆ ≥ 177`**. The rows are
 `verify/f6_nonlift_chain.csv`, the hashes of all ninety proofs `verify/f6_nonlift_proofs_sha256.csv`,
 and the solver logs `verify/f6_nonlift_logs/`. The proofs themselves (about 7 GB) are not shipped. The
-floor `167 · 2^{n−6}` for `n ≥ 7` is unchanged, because the closure at `n = 7` has not been recounted
-with the ten.
+floor `167 · 2^{n−6}` for `n ≥ 7` stated in the paper is not changed here.
 
 The fifth and sixth arrived on 2026-08-14, from applying the construction behind three of the first four
 to **every** n = 4 seed instead of the one it was aimed at: eighteen constructions, each decided in two

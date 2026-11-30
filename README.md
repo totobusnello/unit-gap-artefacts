@@ -26,8 +26,7 @@ without deciding a single optimum at `n = 6`. Ten more classes at `n = 6`, outsi
 with a full DRAT chain, raise the count there to **`F₆ ≥ 177`** (2026-11-30). They come from a construction
 of Mohamad Al-Zawahreh that splits one input of a seed (`x_j := x_j ∧ x_new`, or `x_j ∨ x_new`), applied
 here to the 85 classes of `F₅`; `theorem7/VERIFY.md` has the chain and the check. The floor for `n ≥ 7`
-stays at `167 · 2^{n−6}`: raising it would need the closure at `n = 7` recounted with the ten, which has
-not been done. *This paragraph said `F₆ ≥ 167` until 2026-11-30.*
+stays at `167 · 2^{n−6}`, as stated in the paper. *This paragraph said `F₆ ≥ 167` until 2026-11-30.*
 All reproducible from scratch with `kissat` + `drat-trim`. Start at
 [`theorem7/VERIFY.md`](theorem7/VERIFY.md), which states the count **by trust path** rather than as a
 single number — and as of 2026-08-12 that split collapsed in the useful direction: **`F₅ ≥ 85`**
